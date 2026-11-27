@@ -1,7 +1,9 @@
 package com.bgstock.config;
 
 import java.util.Arrays;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -27,6 +29,8 @@ import com.bgstock.security.RestAuthenticationEntryPoint;
 @Configuration
 @EnableMethodSecurity
 public class SecurityConfig {
+
+    private static final String ORIGEN_VERCEL = "https://bg-stock.vercel.app";
 
     @Bean
     JwtAuthenticationFilter jwtAuthenticationFilter(JwtService jwtService, UsuarioRepository usuarioRepository) {
@@ -75,16 +79,19 @@ public class SecurityConfig {
     @Bean
     CorsConfigurationSource corsConfigurationSource(
             @Value("${security.cors.allowed-origins:http://localhost:5173}") String origenesPermitidos) {
-        List<String> origenes = Arrays.stream(origenesPermitidos.split(","))
+        Set<String> origenes = new LinkedHashSet<>();
+        Arrays.stream(origenesPermitidos.split(","))
                 .map(String::trim)
                 .filter(origen -> !origen.isEmpty())
-                .toList();
-        if (origenes.isEmpty() || origenes.contains("*")) {
+                .forEach(origenes::add);
+        origenes.add(ORIGEN_VERCEL);
+
+        if (origenes.contains("*")) {
             throw new IllegalStateException("CORS_ALLOWED_ORIGINS debe contener origenes explicitos");
         }
 
         CorsConfiguration configuracion = new CorsConfiguration();
-        configuracion.setAllowedOrigins(origenes);
+        configuracion.setAllowedOrigins(List.copyOf(origenes));
         configuracion.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuracion.setAllowedHeaders(List.of("Authorization", "Content-Type", "Accept"));
         configuracion.setAllowCredentials(false);
