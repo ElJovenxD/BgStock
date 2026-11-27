@@ -9,10 +9,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
     "bootstrap": "^5.3.8",
     "bootstrap-icons": "^1.13.1"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.6.3",
     "vite": "^7.0.0"
   }
 }

@@ -1,0 +1,10 @@
+{
+  "appId": "com.bgstock.app",
+  "appName": "BGStock",
+  "webDir": "dist",
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}

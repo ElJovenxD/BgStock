@@ -1,15 +1,20 @@
+import { Capacitor } from '@capacitor/core';
+
 const TOKEN_KEY = 'bgstock.jwt';
+const storage = Capacitor.isNativePlatform()
+  ? window.localStorage
+  : window.sessionStorage;
 
 export function getToken() {
-  return sessionStorage.getItem(TOKEN_KEY);
+  return storage.getItem(TOKEN_KEY);
 }
 
 export function setToken(token) {
   if (token) {
-    sessionStorage.setItem(TOKEN_KEY, token);
+    storage.setItem(TOKEN_KEY, token);
   }
 }
 
 export function clearToken() {
-  sessionStorage.removeItem(TOKEN_KEY);
+  storage.removeItem(TOKEN_KEY);
 }
