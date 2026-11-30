@@ -57,7 +57,8 @@ La URL de la API se incorpora al build según `VITE_API_URL`. Debe configurarse 
 
 ## Sesión y permisos
 
-- El JWT se guarda únicamente en `sessionStorage`.
+- En el navegador, el JWT se guarda en `sessionStorage`.
+- En Android nativo, el JWT se guarda en `localStorage` para conservar la sesión.
 - Al cerrar sesión o recibir un `401`, el token se elimina.
 - `ADMIN` puede administrar catálogos y usuarios.
 - `OPERATOR` puede consultar catálogos, dashboard e historial, además de registrar movimientos.
